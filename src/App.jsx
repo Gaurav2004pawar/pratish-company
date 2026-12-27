@@ -7,7 +7,6 @@ import WhatsAppButton from './components/WhatsAppButton.jsx'
 import { getServiceMessage, WHATSAPP_COORDINATORS } from './utils/whatsapp.js'
 import Home from './pages/Home.jsx'
 import Services from './pages/Services.jsx'
-import Pricing from './pages/Pricing.jsx'
 import Portfolio from './pages/Portfolio.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
@@ -34,7 +33,6 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Services />} />
-        <Route path="/pricing" element={<Pricing />} />
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />

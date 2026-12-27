@@ -13,7 +13,6 @@ export default function ServiceCard({ service }) {
       <h3>{service.title}</h3>
       <p>{service.description}</p>
       <div className="service-card-bottom">
-        <span className="service-price">{service.price}</span>
         <div className="service-links">
           <Link to="/contact" state={{ service: service.title }} className="service-detail">Details <ArrowUpRight size={14} /></Link>
           <div className="coordinator-service-buttons">

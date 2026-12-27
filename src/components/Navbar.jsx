@@ -5,7 +5,6 @@ import { Menu, Moon, Sun, X } from 'lucide-react'
 const links = [
   { to: '/', label: 'Home' },
   { to: '/services', label: 'Services' },
-  { to: '/pricing', label: 'Pricing' },
   { to: '/portfolio', label: 'Portfolio' },
   { to: '/about', label: 'About' },
 ]
@@ -26,13 +25,13 @@ export default function Navbar({ darkMode, onToggleTheme }) {
               {label}
             </NavLink>
           ))}
-          <Link className="nav-mobile-cta" to="/contact" onClick={() => setMenuOpen(false)}>Get a quote <span>↗</span></Link>
+          <Link className="nav-mobile-cta" to="/contact" onClick={() => setMenuOpen(false)}>Send inquiry <span>↗</span></Link>
         </nav>
         <div className="nav-actions">
           <button className="theme-toggle" onClick={onToggleTheme} aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}>
             {darkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <Link className="button button-primary nav-cta" to="/contact">Get a quote <span>↗</span></Link>
+          <Link className="button button-primary nav-cta" to="/contact">Send inquiry <span>↗</span></Link>
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>

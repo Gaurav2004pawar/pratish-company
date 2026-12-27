@@ -27,7 +27,7 @@ Project Topic:
 Deadline:
 Additional Requirements:
 
-Please share the price and details.`
+Please share the service details.`
 }
 
 export function openWhatsApp(message, number = WHATSAPP_NUMBER) {

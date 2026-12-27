@@ -16,7 +16,7 @@ export default function Services() {
 
   return (
     <main className="page-main">
-      <PageMeta title="Services" description="Explore 20 student services, including academic projects, presentations, reports and career documents." />
+      <PageMeta title="Services" description="Explore student services, including academic projects, assignments, presentations, reports and career documents." />
       <section className="page-hero"><div className="container"><span className="eyebrow">MADE FOR YOUR NEXT MILESTONE</span><h1>A little help with<br /><span className="text-accent">a lot of potential.</span></h1><p>Explore academic support, project development and practical services designed around what students really need.</p></div></section>
       <section className="section-pad services-page-section"><div className="container">
         <div className="service-toolbar"><div className="filter-pills">{categories.map((item) => <button key={item} className={`filter-pill ${category === item ? 'selected' : ''}`} onClick={() => setCategory(item)}>{item}</button>)}</div><label className="search-field"><Search size={17} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a service..." aria-label="Search services" />{query && <button aria-label="Clear search" onClick={() => setQuery('')}><X size={15} /></button>}</label></div>

@@ -6,7 +6,7 @@ import PageMeta from '../components/PageMeta.jsx'
 import { openWhatsApp, WHATSAPP_COORDINATORS, getWhatsAppUrl } from '../utils/whatsapp.js'
 import { services } from '../data/services.js'
 
-const initialForm = { studentName: '', phone: '', gender: '', college: '', course: '', service: '', topic: '', deadline: '', budget: '', requirements: '' }
+const initialForm = { studentName: '', phone: '', gender: '', college: '', course: '', service: '', topic: '', deadline: '', requirements: '' }
 
 export default function Contact() {
   const location = useLocation()
@@ -40,17 +40,16 @@ Course: ${form.course.trim() || 'Not provided'}
 Required Service: ${form.service}
 Project Topic: ${form.topic.trim()}
 Deadline: ${form.deadline || 'Not provided'}
-Budget: ${form.budget.trim() || 'Not provided'}
 Additional Requirements: ${form.requirements.trim() || 'Not provided'}
 
-Please share the price and further details.`
+Please share the further details.`
     openWhatsApp(message, WHATSAPP_COORDINATORS[form.gender.toLowerCase()].number)
     toast.success('Your inquiry is ready to send in WhatsApp.')
   }
 
   return (
     <main className="page-main">
-      <PageMeta title="Get a quote" description="Tell us what you need using our inquiry form. Your details open directly in WhatsApp—nothing is stored on this website." />
+      <PageMeta title="Contact us" description="Tell us what you need using our inquiry form. Your details open directly in WhatsApp—nothing is stored on this website." />
       <section className="contact-page section-pad"><div className="container contact-layout">
         <div className="contact-intro"><span className="eyebrow">LET'S MAKE A PLAN</span><h1>Tell us what<br />you're <span className="text-accent">working on.</span></h1><p>A few details help us understand what you need. Your message opens directly in WhatsApp, so we can chat about it together.</p><div className="coordinator-cards"><article className="coordinator-card"><span className="coordinator-avatar coordinator-female">P</span><div><b>Female Coordinator</b><small>{WHATSAPP_COORDINATORS.female.name}</small><small>For female students</small></div><a href={getWhatsAppUrl('Hello, I would like to inquire about your student services.', WHATSAPP_COORDINATORS.female.number)} target="_blank" rel="noreferrer" aria-label="Contact Female Coordinator">Contact <ArrowUpRight size={14} /></a></article><article className="coordinator-card"><span className="coordinator-avatar coordinator-male">G</span><div><b>Male Coordinator</b><small>{WHATSAPP_COORDINATORS.male.name}</small><small>For male students</small></div><a href={getWhatsAppUrl('Hello, I would like to inquire about your student services.', WHATSAPP_COORDINATORS.male.number)} target="_blank" rel="noreferrer" aria-label="Contact Male Coordinator">Contact <ArrowUpRight size={14} /></a></article></div><div className="reply-note"><span className="reply-dot" /> Typically replies within a few hours</div></div>
         <form className="contact-form" onSubmit={submitInquiry} noValidate>
@@ -64,7 +63,6 @@ Please share the price and further details.`
             <label className="form-field">Required service <span>*</span><select name="service" value={form.service} onChange={updateField} required><option value="">Choose a service</option>{services.map((service) => <option key={service.title} value={service.title}>{service.title}</option>)}{form.service && !services.some((service) => service.title === form.service) && <option value={form.service}>{form.service}</option>}</select></label>
             <label className="form-field">Project topic <span>*</span><input name="topic" value={form.topic} onChange={updateField} placeholder="A few words about your project" required /></label>
             <label className="form-field">Deadline<input name="deadline" type="date" value={form.deadline} onChange={updateField} /></label>
-            <label className="form-field">Approximate budget<input name="budget" value={form.budget} onChange={updateField} placeholder="e.g. ₹1,000 – ₹2,000" /></label>
             <label className="form-field form-full">Anything else we should know?<textarea name="requirements" value={form.requirements} onChange={updateField} placeholder="Requirements, technologies, college guidelines..." rows="3" /></label>
           </div>
           <button className="button button-primary form-submit" type="submit">Send inquiry on WhatsApp <ArrowUpRight size={17} /></button>
